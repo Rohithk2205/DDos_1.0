@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Connection Test</title>
+</head>
+<body>
+    <h1>WebSocket Connection Test</h1>
+    <div id="status">Connecting...</div>
+    <div id="data"></div>
+
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script>
+        // Note: Frontend is now on port 5174, backend still on 3000
+        const socket = io('http://localhost:3000');
+        const statusDiv = document.getElementById('status');
+        const dataDiv = document.getElementById('data');
+
+        socket.on('connect', () => {
+            statusDiv.innerHTML = '✅ Connected to backend!';
+            statusDiv.style.color = 'green';
+            console.log('✓ Connected to backend');
+        });
+
+        socket.on('disconnect', () => {
+            statusDiv.innerHTML = '❌ Disconnected from backend';
+            statusDiv.style.color = 'red';
+        });
+
+        socket.on('connect_error', (error) => {
+            statusDiv.innerHTML = '❌ Connection failed: ' + error.message;
+            statusDiv.style.color = 'red';
+            console.error('Connection error:', error);
+        });
+
+        socket.on('metrics:update', (data) => {
+            dataDiv.innerHTML = '<h3>Metrics:</h3><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+        });
+
+        // Test connection every 5 seconds
+        setInterval(() => {
+            if (socket.connected) {
+                console.log('Socket still connected');
+            } else {
+                console.log('Socket disconnected, trying to reconnect...');
+                socket.connect();
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

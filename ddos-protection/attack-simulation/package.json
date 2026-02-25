@@ -1,0 +1,16 @@
+{
+  "name": "ddos-attack-simulation",
+  "version": "1.0.0",
+  "scripts": {
+    "distributed": "node distributed-attack.js",
+    "brute-force": "node brute-force.js",
+    "burst": "node burst-attack.js",
+    "high-rps": "node high-rps-attack.js",
+    "focused": "node focused-attack.js",
+    "test": "node test-backend.js",
+    "rapid": "node rapid-attack.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.2"
+  }
+}

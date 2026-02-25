@@ -1,0 +1,81 @@
+// PRODUCTION EVENT PAYLOAD SPECIFICATIONS
+
+// 1. TRAFFIC UPDATE (Every 1 second)
+{
+  "type": "traffic:update",
+  "payload": {
+    "rps": 1247,
+    "activeIPs": 342,
+    "blockedIPs": 18,
+    "emergencyMode": false,
+    "timestamp": 1771435601229
+  }
+}
+
+// 2. DISTRIBUTED ATTACK DETECTED
+{
+  "type": "distributed:detected",
+  "payload": {
+    "uniqueIPCount": 847,
+    "avgReqPerIP": 3.2,
+    "spikeMultiplier": "4.2",
+    "pattern": "LOW_RATE_DISTRIBUTED_SPIKE",
+    "emergencyActivated": true,
+    "severity": "HIGH",
+    "timestamp": 1771435601229
+  }
+}
+
+// 3. IP BLOCKED
+{
+  "type": "ip:block",
+  "payload": {
+    "ip": "192.168.1.100",
+    "reason": "RATE_LIMIT_VIOLATION",
+    "violationType": "SLIDING_WINDOW",
+    "requestCount": 156,
+    "threshold": 100,
+    "reputationScore": 45,
+    "timestamp": 1771435601229
+  }
+}
+
+// 4. BRUTE FORCE DETECTED
+{
+  "type": "brute:detected",
+  "payload": {
+    "ip": "103.45.12.8",
+    "attempts": 23,
+    "threshold": 10,
+    "usernames": ["admin", "root", "user"],
+    "lockoutDuration": 900000,
+    "timestamp": 1771435601229
+  }
+}
+
+// 5. EMERGENCY MODE ON
+{
+  "type": "emergency:on",
+  "payload": {
+    "trigger": "DISTRIBUTED_ATTACK",
+    "rps": 2145,
+    "threshold": 2000,
+    "restrictions": {
+      "rateLimitReduced": true,
+      "tokenCapacityReduced": true,
+      "whitelistOnly": true
+    },
+    "timestamp": 1771435601229
+  }
+}
+
+// 6. EMERGENCY MODE OFF
+{
+  "type": "emergency:off",
+  "payload": {
+    "reason": "MANUAL_OVERRIDE",
+    "activeDuration": 180000,
+    "ipsBlockedDuringEmergency": 247,
+    "timestamp": 1771435601229
+  }
+}

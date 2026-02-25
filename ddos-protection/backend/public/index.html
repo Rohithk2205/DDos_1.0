@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDoS Protection - Setup Instructions</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            margin: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        h1 { font-size: 36px; margin-bottom: 10px; }
+        h2 { color: #ffd700; margin-top: 30px; }
+        .status { 
+            padding: 15px; 
+            background: rgba(16, 185, 129, 0.2); 
+            border-left: 4px solid #10b981;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .error {
+            background: rgba(239, 68, 68, 0.2);
+            border-left-color: #ef4444;
+        }
+        .command {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+        }
+        .step {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #10b981;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 10px 10px 0;
+        }
+        .btn:hover {
+            background: #059669;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ DDoS Protection System</h1>
+        <p style="font-size: 18px;">Backend API is running!</p>
+
+        <div class="status">
+            <strong>✓ Backend:</strong> http://localhost:3000<br>
+            <strong>✓ Socket.io:</strong> Active
+        </div>
+
+        <div class="error">
+            <strong>⚠️ Dashboard is on Frontend (Port 5173)</strong><br>
+            The visual dashboard with all 7 detection panels is NOT on this port!
+        </div>
+
+        <h2>🚀 Start Frontend Dashboard</h2>
+
+        <div class="step">
+            <strong>Open New Terminal:</strong>
+            <div class="command">
+cd frontend<br>
+npm install<br>
+npm run dev
+            </div>
+        </div>
+
+        <div class="step">
+            <strong>Then Open:</strong>
+            <div class="command">
+http://localhost:5173
+            </div>
+        </div>
+
+        <a href="http://localhost:5173" class="btn" target="_blank">
+            🚀 Open Dashboard (Port 5173)
+        </a>
+
+        <h2>🎯 What You'll See</h2>
+        <ul style="line-height: 2;">
+            <li>🔄 Sliding Window Rate Limiter - Line chart + table</li>
+            <li>🪣 Token Bucket Rate Limiter - Area chart + table</li>
+            <li>⭐ IP Reputation Scoring - Bar chart + table</li>
+            <li>📊 Global RPS Anomaly Detection - Multi-line chart</li>
+            <li>🌐 Distributed Attack Detection - Line chart</li>
+            <li>🔐 Login Brute Force Detection - Bar chart + table</li>
+            <li>🚨 Emergency Mode Control - Status + controls</li>
+        </ul>
+    </div>
+</body>
+</html>
